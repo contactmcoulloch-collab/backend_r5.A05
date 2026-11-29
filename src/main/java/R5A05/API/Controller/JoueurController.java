@@ -57,18 +57,18 @@ public ResponseEntity<Void> delOneJoueur(@PathVariable Integer id) {
 }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Joueur> updateOneJoueur(@PathVariable Integer id, @RequestBody Joueur données) {
+    public ResponseEntity<Joueur> updateOneJoueur(@PathVariable Integer id, @RequestBody Joueur donnees) {
        Joueur joueurUpdate = joueurRepository.findById(id).orElseThrow(() -> new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
                     "Joueur introuvable"
             ));;
-        joueurUpdate.setDate_naissance(données.getDate_naissance());
-        joueurUpdate.setNom(données.getNom());
-        joueurUpdate.setPrenom(données.getPrenom());
-        joueurUpdate.setNumero_licence(données.getNumero_licence());
-        joueurUpdate.setPoids(données.getPoids());
-        joueurUpdate.setTaille(données.getTaille());
-        joueurUpdate.setStatut(données.getStatut());
+        joueurUpdate.setDate_naissance(donnees.getDate_naissance());
+        joueurUpdate.setNom(donnees.getNom());
+        joueurUpdate.setPrenom(donnees.getPrenom());
+        joueurUpdate.setNumero_licence(donnees.getNumero_licence());
+        joueurUpdate.setPoids(donnees.getPoids());
+        joueurUpdate.setTaille(donnees.getTaille());
+        joueurUpdate.setStatut(donnees.getStatut());
         Joueur joueurEnregistre = joueurRepository.save(joueurUpdate);
         return ResponseEntity.status(HttpStatus.OK).body(joueurEnregistre);
     }
