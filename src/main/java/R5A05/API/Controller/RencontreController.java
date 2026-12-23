@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -36,6 +37,7 @@ public class RencontreController {
     }
 
     // Ajouter une rencontre
+    @PreAuthorize("hasRole('ENTRAINEUR')")
     @PostMapping
     public ResponseEntity<Rencontre> ajoutRencontre(
             @RequestBody Rencontre nouvelleRencontre) {
@@ -62,6 +64,7 @@ public class RencontreController {
                 .body(rencontreEnregistree);
     }
 
+    @PreAuthorize("hasRole('ENTRAINEUR')")
     // Supprimer une rencontre
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delOneRencontre(
@@ -81,6 +84,7 @@ public class RencontreController {
     }
 
     // Modifier une rencontre
+    @PreAuthorize("hasRole('ENTRAINEUR')")
     @PutMapping("/{id}")
     public ResponseEntity<Rencontre> updateOneRencontre(
             @PathVariable Integer id,
@@ -109,6 +113,7 @@ public class RencontreController {
     }
 
     // Enregistrer ou modifier le résultat d'une rencontre
+    @PreAuthorize("hasRole('ENTRAINEUR')")
     @PatchMapping("/{id}")
     public ResponseEntity<Rencontre> enregistrerResultat(
             @PathVariable Integer id,

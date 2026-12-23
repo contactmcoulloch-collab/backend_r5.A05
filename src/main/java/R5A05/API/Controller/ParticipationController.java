@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,19 +29,18 @@ public class ParticipationController {
                 this.participationRepository = participationRepository;
         }
 
-        // GET /participations
         @GetMapping("/participations")
         public ResponseEntity<List<Participation>> getAllParticipations() {
                 return ResponseEntity.ok(participationRepository.findAll());
         }
 
-        // GET /participations/rencontre/{rencontreId}
+        
         @GetMapping("/participations/rencontre/{id}")
         public List<Participation> getByRencontre(@PathVariable Integer id) {
                 return participationRepository.findByRencontreId(id);
         }
 
-        // GET /ParticipationAPI.php?id=...&idJoueur=...
+        
         @GetMapping({ "/ParticipationAPI.php", "/participations/ParticipationAPI" })
         public ResponseEntity<Boolean> joueurDejaSurFeuilleDeMatch(
                         @RequestParam Integer id,
@@ -52,7 +52,7 @@ public class ParticipationController {
                 return ResponseEntity.ok(existe);
         }
 
-        // POST /participation
+        @PreAuthorize("hasRole('ENTRAINEUR')")
         @PostMapping({ "/participation", "/participations/participation" })
         public ResponseEntity<Participation> ajouterParticipation(
                         @RequestBody Participation nouvelleParticipation) {
@@ -73,7 +73,7 @@ public class ParticipationController {
                                 .body(participationEnregistree);
         }
 
-        // PUT /participation/{id}
+        @PreAuthorize("hasRole('ENTRAINEUR')")
         @PutMapping({ "/participation/{id}", "/participations/participation/{id}" })
         public ResponseEntity<Participation> modifierParticipation(
                         @PathVariable Integer id,
@@ -91,7 +91,7 @@ public class ParticipationController {
                 return ResponseEntity.ok(participationModifiee);
         }
 
-        // DELETE /participation/{id}
+        @PreAuthorize("hasRole('ENTRAINEUR')")
         @DeleteMapping({ "/participation/{id}", "/participations/participation/{id}" })
         public ResponseEntity<Void> supprimerParticipation(
                         @PathVariable Integer id) {
@@ -102,7 +102,7 @@ public class ParticipationController {
                 return ResponseEntity.ok().build();
         }
 
-        // PATCH /performances/{id}
+        @PreAuthorize("hasRole('ENTRAINEUR')")
         @PatchMapping({ "/performances/{id}", "/participations/performances/{id}" })
         public ResponseEntity<Participation> modifierPerformance(
                         @PathVariable Integer id,
@@ -116,7 +116,7 @@ public class ParticipationController {
                 return ResponseEntity.ok(participationModifiee);
         }
 
-        // DELETE /performances/{id}
+        @PreAuthorize("hasRole('ENTRAINEUR')")
         @DeleteMapping({ "/performances/{id}", "/participations/performances/{id}" })
         public ResponseEntity<Void> supprimerPerformance(
                         @PathVariable Integer id) {

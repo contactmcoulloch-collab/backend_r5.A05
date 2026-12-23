@@ -20,13 +20,20 @@ public class R505UserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String username)
             throws UsernameNotFoundException {
 
-        if (!"user".equals(username)) {
-            throw new UsernameNotFoundException(username);
+        if ("entraineur".equals(username)) {
+            return User.withUsername("entraineur")
+                    .password(encodedPassword)
+                    .roles("ENTRAINEUR")
+                    .build();
         }
 
-        return User.withUsername("user")
-                .password(encodedPassword)
-                .roles("USER")
-                .build();
+        if ("joueur".equals(username)) {
+            return User.withUsername("joueur")
+                    .password(encodedPassword)
+                    .roles("JOUEUR")
+                    .build();
+        }
+
+        throw new UsernameNotFoundException(username);
     }
 }

@@ -7,6 +7,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,36 +33,39 @@ public class JoueurController {
         this.joueurRepository = joueurRepository;
     }
 
+    @PreAuthorize("hasRole('ENTRAINEUR')")
     @GetMapping
     public ResponseEntity<List<Joueur>> getAllJoueurs() {
-       List<Joueur> listeJoeurs = joueurRepository.findAll();
-       return ResponseEntity.status(HttpStatus.OK).body(listeJoeurs);
+        List<Joueur> listeJoeurs = joueurRepository.findAll();
+        return ResponseEntity.status(HttpStatus.OK).body(listeJoeurs);
     }
 
-     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ENTRAINEUR')")
+    @GetMapping("/{id}")
     public Optional<Joueur> getOneJoueur(@PathVariable Integer id) {
         return joueurRepository.findById(id);
     }
 
+    @PreAuthorize("hasRole('ENTRAINEUR')")
     @PostMapping
     public ResponseEntity<Joueur> ajoutJoueur(@RequestBody Joueur nouveauJoueur) {
-    Joueur joueurEnregistre = joueurRepository.save(nouveauJoueur);
-    return ResponseEntity.status(HttpStatus.CREATED).body(joueurEnregistre);
-}
+        Joueur joueurEnregistre = joueurRepository.save(nouveauJoueur);
+        return ResponseEntity.status(HttpStatus.CREATED).body(joueurEnregistre);
+    }
 
-
-     @DeleteMapping("/{id}")
-public ResponseEntity<Void> delOneJoueur(@PathVariable Integer id) {
-    joueurRepository.deleteById(id);
-    return ResponseEntity.ok().build();
-}
-
+    @PreAuthorize("hasRole('ENTRAINEUR')")
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delOneJoueur(@PathVariable Integer id) {
+        joueurRepository.deleteById(id);
+        return ResponseEntity.ok().build();
+    }
+    @PreAuthorize("hasRole('ENTRAINEUR')")
     @PutMapping("/{id}")
     public ResponseEntity<Joueur> updateOneJoueur(@PathVariable Integer id, @RequestBody Joueur donnees) {
-       Joueur joueurUpdate = joueurRepository.findById(id).orElseThrow(() -> new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Joueur introuvable"
-            ));;
+        Joueur joueurUpdate = joueurRepository.findById(id).orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Joueur introuvable"));
+        ;
         joueurUpdate.setDate_naissance(donnees.getDate_naissance());
         joueurUpdate.setNom(donnees.getNom());
         joueurUpdate.setPrenom(donnees.getPrenom());
@@ -73,4 +77,3 @@ public ResponseEntity<Void> delOneJoueur(@PathVariable Integer id) {
         return ResponseEntity.status(HttpStatus.OK).body(joueurEnregistre);
     }
 }
-
