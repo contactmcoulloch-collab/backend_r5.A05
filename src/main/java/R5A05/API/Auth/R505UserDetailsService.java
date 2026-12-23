@@ -1,0 +1,32 @@
+package R5A05.API.Auth;
+
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+public class R505UserDetailsService implements UserDetailsService {
+
+    private final String encodedPassword;
+
+    public R505UserDetailsService(PasswordEncoder passwordEncoder) {
+        this.encodedPassword = passwordEncoder.encode("mdp");
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username)
+            throws UsernameNotFoundException {
+
+        if (!"user".equals(username)) {
+            throw new UsernameNotFoundException(username);
+        }
+
+        return User.withUsername("user")
+                .password(encodedPassword)
+                .roles("USER")
+                .build();
+    }
+}
